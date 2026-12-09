@@ -11,9 +11,9 @@ Les résultats HTTP ci-dessous ont été relevés auprès de l’API hébergée 
 | GET | `/api/sante` | Aucun | 200 | `{"statut":"ok"}` |
 | GET | `/api/modele` | Aucun | 200 | `{"algorithme":"Naive Bayes","exactitude":0.9874,"precision_spam":0.9927,"rappel_spam":0.9128,"f1_spam":0.951,"nb_entrainement":4459,"nb_test":1115,"date_entrainement":"2026-11-11 19:17"}` |
 | POST | `/api/analyser` | `{"texte":"WINNER!! Call now to claim your prize 09061701461"}` | 200 | `{"spam":true,"label":"spam","probabilite_spam":0.9999}` |
-| POST | `/api/analyser` | `{"texte":"   "}` | 422 | `{"status":422,"message":"Le texte doit contenir entre 1 et 1000 caractères."}` |
+| POST | `/api/analyser` | `{"texte":""}` | 422 | `{"status":422,"message":"Le texte doit contenir entre 1 et 1000 caractères."}` |
 
-Dans le projet Android, les trois appels sont déclarés dans `SpamApi.java`. La réponse de `/api/analyser` est mappée sur `AnalysisResponse.java`. Le corps vide/espaces est rejeté par l’API avec HTTP 422 ; la méthode Retrofit `onResponse` reçoit les réponses HTTP d’erreur comme les réponses HTTP réussies.
+Dans le projet Android, les trois appels sont déclarés dans `SpamApi.java`. La réponse de `/api/analyser` est mappée sur `AnalysisResponse.java`. Le corps vide est rejeté par l’API avec HTTP 422 ; la méthode Retrofit `onResponse` reçoit les réponses HTTP d’erreur comme les réponses HTTP réussies.
 
 ### URL de base Retrofit
 
@@ -44,6 +44,18 @@ Le test de disponibilité, l’analyse de l’exemple et le test en mode avion o
 **Mode avion — pastille rouge, serveur hors ligne**
 
 ![Application SpamGuard en mode avion sur le Redmi 15C](captures/redmi15c-mode-avion-hors-ligne.png)
+
+### Captures complémentaires prises sur le Tecno KG5j
+
+Ces captures proviennent d'un second téléphone et montrent également l'état du serveur en ligne pendant une analyse, puis l'état hors ligne en mode avion.
+
+**Analyse d'un spam — serveur en ligne**
+
+![Analyse d'un spam avec le serveur en ligne sur le Tecno KG5j](captures/tecno-kg5j/serveur-en-ligne-analyse-spam.png)
+
+**Mode avion — serveur hors ligne**
+
+![Serveur hors ligne en mode avion sur le Tecno KG5j](captures/tecno-kg5j/serveur-hors-ligne-mode-avion.png)
 
 ## Questions de cours — parties 1 et 3
 

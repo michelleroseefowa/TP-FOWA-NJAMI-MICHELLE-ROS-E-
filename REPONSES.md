@@ -31,11 +31,19 @@ L’URL de base actuelle est `https://spamguard.sikapal.org/` et se termine par 
 
 Le test de disponibilité, l’analyse de l’exemple et le test en mode avion ont été réalisés sur le Redmi 15C. En ligne, `/api/sante` a renvoyé `{"statut":"ok"}`, l’exemple a été classé spam et l’application a affiché 599 ms lors de cet essai. En mode avion, la pastille est passée au rouge et Logcat a enregistré l’exception indiquée dans le tableau. La durée de 599 ms est une mesure de cet essai, pas une valeur garantie.
 
-Captures prises sur le téléphone :
+### Captures d'écran prises sur le Redmi 15C
 
-- `captures/redmi15c-serveur-en-ligne.png`
-- `captures/redmi15c-resultat-arnaque.png`
-- `captures/redmi15c-mode-avion-hors-ligne.png`
+**Serveur en ligne — pastille verte**
+
+![Application SpamGuard avec le serveur en ligne sur le Redmi 15C](captures/redmi15c-serveur-en-ligne.png)
+
+**Analyse de l'exemple d'arnaque — résultat rouge**
+
+![Résultat de l'analyse d'arnaque sur le Redmi 15C](captures/redmi15c-resultat-arnaque.png)
+
+**Mode avion — pastille rouge, serveur hors ligne**
+
+![Application SpamGuard en mode avion sur le Redmi 15C](captures/redmi15c-mode-avion-hors-ligne.png)
 
 ## Questions de cours — parties 1 et 3
 

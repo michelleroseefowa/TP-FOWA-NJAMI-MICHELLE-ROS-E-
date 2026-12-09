@@ -127,11 +127,23 @@ Les erreurs réseau contiennent le type d'exception, son message et sont enregis
 
 ### Questions de compréhension
 
-1. Une seule ligne Java concernant l'URL de base a changé, car les contrats HTTP, les classes JSON, le ViewModel et les écrans restent identiques quand les modèles répondent au même format JSON.
-2. `10.0.2.2` représente l'hôte depuis un émulateur Android, mais pas depuis un vrai téléphone qui ne voit pas l'ordinateur comme cette adresse.
-3. `onFailure` signifie qu'aucune réponse HTTP complète n'a été reçue : réseau, DNS ou problème de transport. `onResponse` signifie que le serveur a répondu, notamment avec HTTP 404 ou 422.
-4. `network_security_config.xml` n'est plus nécessaire pour cette application car toutes les communications applicatives passent désormais par HTTPS.
+**Réponses personnelles de FOWA NJAMI MICHELLE ROSEE (ITT3-IR).**
+
+Les tableaux d'essais de l'API, les réponses aux questions de cours des différentes parties et les limites observées sont détaillés dans [REPONSES.md](REPONSES.md).
+
+1. **Pourquoi le passage à l'API hébergée ne demande-t-il pas de modifier les modèles, le ViewModel ou l'écran ?**
+   Les modèles Java décrivent le format JSON et les contrats des routes ; ils ne dépendent pas de l'adresse de l'ordinateur qui héberge l'API. Comme le serveur hébergé conserve les mêmes routes et le même format JSON, la configuration de l'URL de base Retrofit suffit pour déplacer les appels existants. L'appel de santé `/api/sante` est une fonctionnalité nouvelle, ajoutée séparément dans le Repository et le ViewModel.
+2. **Pourquoi `10.0.2.2` fonctionne-t-elle dans l'émulateur, mais pas sur un vrai téléphone ?**
+   `10.0.2.2` est une adresse spéciale fournie par l'émulateur Android pour joindre la machine hôte. Un téléphone physique n'utilise pas ce routage spécial : pour joindre un serveur local, il lui faut l'adresse IP du PC sur le même réseau ; l'API hébergée permet d'éviter cette dépendance au PC.
+3. **Quelle est la différence entre `onFailure` et une réponse HTTP 404 ou 422 dans `onResponse` ?**
+   `onFailure` indique qu'aucune réponse HTTP n'a été reçue, par exemple à cause d'un problème réseau, DNS ou TLS. Les codes 404 et 422 sont au contraire des réponses HTTP du serveur : Retrofit appelle `onResponse`, mais `response.isSuccessful()` vaut `false`.
+4. **Pourquoi `network_security_config.xml` n'est-il plus nécessaire ?**
+   L'application utilise HTTPS pour joindre le serveur et n'a plus besoin d'une exception autorisant le trafic HTTP en clair vers l'adresse locale. La permission `INTERNET` reste requise dans le manifeste.
 
 ### Vérification réelle sur téléphone
 
 L'application a été installée et testée sur un Xiaomi Redmi 15C. La vérification HTTPS a affiché « Serveur en ligne », l'exemple d'arnaque a été classé spam avec une confiance affichée de 100 % et une durée de 599 ms. Après activation du mode avion, la pastille est devenue rouge et Logcat a rapporté une `UnknownHostException`. Les captures se trouvent dans `captures/`.
+
+### État des captures demandées
+
+Les captures Redmi disponibles documentent l'analyse d'une arnaque, l'état en ligne et le mode avion hors ligne. Les trois captures demandées pour la Partie 1 — résultat d'un message normal, écran de l'historique et écran des métriques du modèle — ne figurent pas encore dans le dépôt et doivent être prises sur l'appareil avant de prétendre que le livrable visuel initial est complet.

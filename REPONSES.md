@@ -37,6 +37,21 @@ Captures prises sur le téléphone :
 - `captures/redmi15c-resultat-arnaque.png`
 - `captures/redmi15c-mode-avion-hors-ligne.png`
 
+## Questions de cours — parties 1 et 3
+
+1. **Quelle exactitude obtiendrait un classifieur qui répond toujours `ham` ? Pourquoi l'exactitude seule est-elle trompeuse ?**
+   Le corpus contient 5 574 SMS, dont 4 827 `ham`. Un classifieur qui répond toujours `ham` aurait donc une exactitude de `4 827 / 5 574`, soit environ **86,6 %**. Pourtant, il ne détecterait aucun spam : son rappel pour la classe `spam` serait de 0 %. L'exactitude paraît élevée parce que les classes sont déséquilibrées ; il faut aussi examiner la précision, le rappel, le F1 et la matrice de confusion.
+
+2. **Pour un filtre anti-arnaque, quelle erreur est la plus grave et quelle métrique surveiller ?**
+   Un faux négatif laisse passer une arnaque. Dans ce contexte, il est généralement plus grave qu'un faux positif, qui signale à tort un message légitime. Le rappel de la classe `spam` est donc prioritaire, tout en surveillant la précision afin de limiter les fausses alertes.
+
+3. **Que devient l'historique après fermeture puis réouverture de l'application ? Comment est-il conservé ?**
+   Dans cette version, les analyses restent disponibles après fermeture et réouverture de l'application : `HistoriqueStore` les sérialise en JSON dans les `SharedPreferences` privées de l'application. Elles restent locales à l'appareil et sont limitées aux 50 dernières entrées. Elles sont supprimées si l'utilisateur les efface, vide les données de l'application ou la désinstalle. Pour une application avec davantage de données structurées, une base locale telle que Room serait une autre solution.
+
+## Essai d'un SMS d'arnaque en français
+
+Le 9 décembre 2026, le texte `URGENT: votre compte bancaire est bloque. Cliquez sur ce lien pour confirmer vos informations et eviter la suspension.` a été envoyé directement à l'API hébergée depuis le PC. Réponse reçue : HTTP 200, `{"spam":false,"label":"ham","probabilite_spam":0.1496}`. Ce résultat est un **faux négatif** pour cet exemple construit : le modèle ne l'a pas reconnu comme spam. L'essai confirme la limite attendue d'un classifieur entraîné sur le corpus anglais SMS Spam Collection ; il ne constitue pas un test réalisé depuis l'interface Android.
+
 ## Questions de compréhension
 
 1. **Pourquoi le passage à l’API hébergée ne demande-t-il pas de modifier les modèles, le ViewModel ou l’écran ?**
